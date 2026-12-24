@@ -1,0 +1,29 @@
+# Written by the release workflow of https://github.com/Ahmosys/tenture: do not edit it here.
+class Tenture < Formula
+  desc "Animated wallpaper changes, slideshow and keyboard-driven picker"
+  homepage "https://github.com/Ahmosys/tenture"
+  url "https://github.com/Ahmosys/tenture/releases/download/v0.2.0/tenture-0.2.0-macos-universal.tar.gz"
+  sha256 "0a057645cd522ec747783eee9abaf2f6faf37503d9a1c09b39b1b72717c8ee59"
+  license "MIT"
+
+  depends_on macos: :sonoma
+
+  def install
+    bin.install "tenture"
+    pkgshare.install "config.example.jsonc", "config.schema.json"
+    prefix.install "LICENSE-WalBridge"
+  end
+
+  def caveats
+    <<~EOS
+      To create your settings, then set "directory" to your wallpaper folder:
+        mkdir -p ~/.config/tenture
+        cp -n #{opt_pkgshare}/config.example.jsonc ~/.config/tenture/config.json
+        ln -s #{opt_pkgshare}/config.schema.json ~/.config/tenture/
+    EOS
+  end
+
+  test do
+    assert_equal "tenture #{version}", shell_output("#{bin}/tenture --version").strip
+  end
+end
