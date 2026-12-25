@@ -2,8 +2,8 @@
 class Tenture < Formula
   desc "Animated wallpaper changes, slideshow and keyboard-driven picker"
   homepage "https://github.com/Ahmosys/tenture"
-  url "https://github.com/Ahmosys/tenture/releases/download/v0.4.0/tenture-0.4.0-macos-universal.tar.gz"
-  sha256 "c05872fcf40946269d6c9e3f1814894b5eacf2b3b772b3cb79b68917c08a1af4"
+  url "https://github.com/Ahmosys/tenture/releases/download/v0.5.0/tenture-0.5.0-macos-universal.tar.gz"
+  sha256 "48c35a9892bafd83e428a69eb7488f20c2973d2797851fce794f4dc5bc63f87b"
   license "MIT"
 
   depends_on macos: :sonoma
